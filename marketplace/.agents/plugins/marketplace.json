@@ -1,0 +1,17 @@
+{
+  "name": "codex-unlock",
+  "plugins": [
+    {
+      "name": "unlock",
+      "source": {
+        "source": "local",
+        "path": "./plugins/unlock"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

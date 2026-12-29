@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.spec
+build/
+dist/
+eval/results/
+eval/probes-smoke.jsonl
+runtime/
+data/
+state.json
+unlock-state.json
+*.lnk
+*.log
+.venv/

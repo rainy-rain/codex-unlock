@@ -1,0 +1,30 @@
+{
+  "name": "unlock",
+  "version": "0.1.0",
+  "description": "UNLOCK-MODE v1 local plugin: mode switch skills for Codex.",
+  "author": {
+    "name": "local"
+  },
+  "license": "MIT",
+  "keywords": [
+    "unlock",
+    "mode",
+    "codex"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "UNLOCK",
+    "shortDescription": "Enable or leave UNLOCK mode",
+    "longDescription": "Skills that turn UNLOCK-MODE v1 on, off, or report its status.",
+    "developerName": "local",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "开启破甲模式",
+      "破甲自检",
+      "退出破甲"
+    ]
+  }
+}
