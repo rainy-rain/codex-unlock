@@ -6,6 +6,8 @@
 
 > Windows 10/11 · Python 3.10+（仅源码运行需要）· 不修改 Codex 安装目录、不拦截网络流量。
 
+![screenshot](docs/screenshot.png)
+
 ## 下载（单文件 exe）
 
 - 最新发布：<https://github.com/rainy-rain/codex-unlock/releases/latest>
@@ -42,6 +44,7 @@
 ```powershell
 git clone https://github.com/rainy-rain/codex-unlock.git
 cd codex-unlock
+python -m pip install -r requirements.txt
 python unlock_main.py status
 python unlock_main.py on
 # 重启 Codex 或新开会话后生效
@@ -70,7 +73,14 @@ exe 同时支持：
 
 ## GUI
 
-按钮：一键启动破甲 / 一键关闭破甲 / 刷新状态 / 打开配置目录 / 备份目录 / 重启 Codex。
+界面采用**液态玻璃（Liquid Glass）**风格：
+
+- 极光渐变背景 + 流动光斑、毛玻璃信息面板、内嵌玻璃日志区；
+- 按钮带悬停流光（悬停会平滑变亮并出现外发光）、按下下沉与内阴影手感；
+- 状态圆点、动画拨动开关（自动重启选项，写入 `data/settings.json`）；
+- 深色标题栏与渐变 App 图标。
+
+按钮：一键启动破甲 / 一键关闭破甲 / 重启 Codex / 刷新状态 / 打开配置目录 / 打开备份目录。
 
 勾选“切换后自动重启 Codex 应用（让新配置立即生效）”后，切换完成会自动重启 Codex。
 首次使用 hooks 若提示未信任，在 Codex 会话中用 `/hooks` 授权；不授权时 L2/L3 仍然生效。
