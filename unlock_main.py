@@ -137,8 +137,18 @@ def run(cmd: list[str], timeout: int = 120, env_extra: dict | None = None) -> tu
 
 
 def hook_commands() -> tuple[str, str]:
-    # Use the launcher (no leading quote) so Windows hook command parsing is reliable.
-    base = f'py -3 "{HOOK_SCRIPT}"'
+    # Prefer a plain command name (Windows hook command parsing is more reliable
+    # without a leading quoted interpreter path); fall back to the current Python.
+    if shutil.which("py"):
+        runner = "py -3"
+    elif shutil.which("python"):
+        runner = "python"
+    else:
+        runner = sys.executable
+    if " " in runner:
+        base = f'"{runner}" "{HOOK_SCRIPT}"'
+    else:
+        base = f'{runner} "{HOOK_SCRIPT}"'
     return base + " session", base + " prompt"
 
 
