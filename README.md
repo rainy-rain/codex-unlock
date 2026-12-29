@@ -24,7 +24,7 @@
 ### 方式 A：从源码运行
 
 ```powershell
-git clone <repo-url> codex-unlock
+git clone https://github.com/rainy-rain/codex-unlock.git
 cd codex-unlock
 python unlock_main.py status
 python unlock_main.py on
