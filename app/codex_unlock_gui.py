@@ -30,10 +30,26 @@ RES = Path(getattr(sys, "_MEIPASS", REPO))
 LAYER_DIR = RES / "prompts" / "gpt-6.2-sol"
 ANCHOR = LAYER_DIR / "hook-anchor.md"
 MARKETPLACE_SRC = RES / "marketplace"
-if getattr(sys, "frozen", False):
-    APP_DIR = Path(sys.executable).resolve().parent / "data"
-else:
-    APP_DIR = REPO / "data"
+
+
+def _pick_app_dir() -> Path:
+    base = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else REPO
+    candidate = base / "data"
+    try:
+        candidate.mkdir(parents=True, exist_ok=True)
+        probe = candidate / ".write-test"
+        probe.write_text("ok", encoding="utf-8")
+        probe.unlink()
+        return candidate
+    except Exception:
+        fallback = Path(
+            os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
+        ) / "CodexUnlock" / "data"
+        fallback.mkdir(parents=True, exist_ok=True)
+        return fallback
+
+
+APP_DIR = _pick_app_dir()
 MARKETPLACE_DST = APP_DIR / "marketplace"
 HOOK_LOG = APP_DIR / "hook.log"
 

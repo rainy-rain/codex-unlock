@@ -6,6 +6,22 @@
 
 > Windows 10/11 · Python 3.10+（仅源码运行需要）· 不修改 Codex 安装目录、不拦截网络流量。
 
+## 下载（单文件 exe）
+
+- 最新发布：<https://github.com/rainy-rain/codex-unlock/releases/latest>
+- 下载 `CodexUnlock.exe` 后直接双击运行，**无需安装 Python**。
+- 单文件内已包含 GUI、提示词、本地插件与 hook 处理程序。
+- 系统要求：Windows 10/11 + 已安装 OpenAI Codex（桌面应用或 CLI）。
+
+使用步骤：
+
+1. 双击 `CodexUnlock.exe`；
+2. 点「一键启动破甲」（默认勾选“切换后自动重启 Codex 应用”）；
+3. 在 Codex 里新开会话即可；
+4. 关闭时打开 exe，点「一键关闭破甲」。
+
+首次运行若被 SmartScreen 拦截，选「更多信息 → 仍要运行」（未签名 exe）。
+
 ## 特性
 
 - **一键开启 / 关闭**：GUI（`CodexUnlock.exe`）或命令行（`unlock_main.py`）。
